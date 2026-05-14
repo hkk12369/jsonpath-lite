@@ -1,0 +1,48 @@
+{
+    "name": "@hkk12369/jsonpath-lite",
+    "version": "1.0.0",
+    "description": "Lightweight, performance-focused JSONPath subset with TypeScript support",
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "require": "./dist/index.js",
+            "import": "./dist/index.mjs"
+        }
+    },
+    "scripts": {
+        "build": "tsup",
+        "pretest": "npm run build",
+        "test": "node --test test/test_all.mjs",
+        "prepublishOnly": "npm run build"
+    },
+    "keywords": [
+        "jsonpath",
+        "json",
+        "query",
+        "path",
+        "selector",
+        "filter",
+        "glob"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/hkk12369/jsonpath-lite.git"
+    },
+    "bugs": {
+        "url": "https://github.com/hkk12369/jsonpath-lite/issues"
+    },
+    "homepage": "https://github.com/hkk12369/jsonpath-lite#readme",
+    "author": "Hitesh Khandelwal",
+    "license": "MIT",
+    "publishConfig": {
+        "access": "public"
+    },
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "tsup": "^8.5.1",
+        "typescript": "^5.9.3"
+    }
+}
