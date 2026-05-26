@@ -86,8 +86,10 @@ function globToRegex(pattern: string): RegExp {
 
 function gatherKey(node: unknown, key: string, out: unknown[]): void {
 	if (node == null || typeof node !== 'object') return;
-	const v = (node as Record<string, unknown>)[key];
-	if (v !== undefined) out.push(v);
+	if (Object.prototype.hasOwnProperty.call(node, key)) {
+		const v = (node as Record<string, unknown>)[key];
+		if (v !== undefined) out.push(v);
+	}
 	const items = Array.isArray(node) ? node : Object.values(node);
 	for (const child of items) gatherKey(child, key, out);
 }
@@ -370,7 +372,7 @@ function compileFilter(expr: string): FilterFn {
 
 function applyKey(node: unknown, token: KeyToken, out: unknown[]): void {
 	if (token.recursive) gatherKey(node, token.key, out);
-	else {
+	else if (Object.prototype.hasOwnProperty.call(node, token.key)) {
 		const v = (node as Record<string, unknown>)[token.key];
 		if (v !== undefined) out.push(v);
 	}
