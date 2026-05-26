@@ -1,6 +1,6 @@
 {
     "name": "@hkk12369/jsonpath-lite",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Lightweight, performance-focused JSONPath subset with TypeScript support",
     "main": "./dist/index.js",
     "module": "./dist/index.mjs",
